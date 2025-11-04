@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>TECPRO VR Interactivo</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link rel="icon" type="image/x-icon" href="componentes/gafas-vr.ico">
+</head>
+<body>
+<a-scene>
+
+  <!-- Assets -->
+  <a-assets>
+    <audio id="clickSound" src="componentes/click.mp3"></audio>
+    <a-asset-item id="modelo3D" src="componentes/pc.glb"></a-asset-item>
+    <audio id="bgMusic" src="componentes/musica de fondo.mp3" preload="auto"></audio>
+    <a-asset-item id="tesla" src="componentes/tesla.glb"></a-asset-item>
+    <a-asset-item id="tecpro" src="componentes/tecpro.glb"></a-asset-item>
+    <img id="starsTexture" src="componentes/estrellas.jpg" crossorigin="anonymous">
+  </a-assets>
+
+  <!-- Fondo inicial -->
+  <a-sky id="fondo" src="#starsTexture" rotation="0 -90 0"></a-sky>
+
+  <!-- Iluminación global -->
+  <a-entity light="type: ambient; color:#ffffff; intensity:0.5"></a-entity>
+  <a-entity light="type: directional; color:#ffffff; intensity:0.7" position="5 5 5"></a-entity>
+
+  <!-- Modelo 3D: PC -->
+  <a-entity id="pcModel" gltf-model="#modelo3D"
+            position="-2 1 -4" rotation="0 0 0" scale="1 1 1"
+            animation="property: rotation; to:0 360 0; dur: 5000; loop: true; easing: linear">
+    <a-entity light="type: point; color:#ffffff; intensity:0.5; distance:5" position="0 1 0"></a-entity>
+  </a-entity>
+  <a-entity id="popPC" position="-2 2.5 -4" visible="false" look-at="[camera]">
+    <a-plane width="2.2" height="0.6" color="#000" opacity="0.5" position="0 0 -0.01"></a-plane>
+    <a-text value="PC 3D de desarrollo web" align="center" color="#00ffff" width="2"></a-text>
+  </a-entity>
+
+  <!-- Busto 3D de Nikola Tesla -->
+  <a-entity id="teslaModel" gltf-model="#tesla"
+            position="2 1 -4" rotation="0 0 0" scale="1 1 1"
+            animation="property: rotation; to:0 360 0; dur: 5000; loop: true; easing: linear">
+    <a-entity light="type: point; color:#ffffff; intensity:0.5; distance:5" position="0 1 0"></a-entity>
+  </a-entity>
+  <a-entity id="popTesla" position="2 2.5 -4" visible="false" look-at="[camera]">
+    <a-plane width="2.2" height="0.6" color="#000" opacity="0.5" position="0 0 -0.01"></a-plane>
+    <a-text value="Busto 3D de Nikola Tesla" align="center" color="#00ffff" width="2"></a-text>
+  </a-entity>
+
+  <!-- Texto 3D “TECPro” -->
+  <a-entity id="tecproModel" gltf-model="#tecpro"
+            position="0 2 -5" rotation="0 230 0" scale="3 3 3"
+            animation="property: rotation; to:0 240 0; dir: alternate; dur: 4000; loop: true; easing: easeInOutSine">
+    <a-entity light="type: point; color:#00ffff; intensity:0.6; distance:4" position="0 0 0"></a-entity>
+  </a-entity>
+  <a-entity id="popTecpro" position="0 3 -5" visible="false" look-at="[camera]">
+    <a-plane width="2.2" height="0.6" color="#000" opacity="0.5" position="0 0 -0.01"></a-plane>
+    <a-text value="Texto 3D: TECPro" align="center" color="#00ffff" width="2"></a-text>
+  </a-entity>
+
+  <!-- Frase inspiradora neón -->
+  <a-entity position="0 3.5 -4">
+    <a-text value="Programar es darle vida a las ideas 💡"
+            align="center" color="#00ffff" width="6"
+            font="https://cdn.aframe.io/fonts/mozillavr.fnt"
+            animation="property: scale; to: 1.1 1.1 1.1; dir: alternate; dur: 1500; loop: true; easing: easeInOutSine">
+    </a-text>
+    <a-light type="point" color="#00ffff" intensity="0.6" distance="3" position="0 0 0"></a-light>
+  </a-entity>
+
+  <!-- Créditos mirando al usuario -->
+  <a-entity position="5 0 -4" rotation="0 -45 0">
+    <a-text value="Matias Gigena | Departamento de Programacion TECPRO"
+            align="center" color="#81C7C4" width="4.5"
+            font="https://cdn.aframe.io/fonts/mozillavr.fnt">
+    </a-text>
+    <a-light type="point" color="#00ffff" intensity="0.6" distance="3" position="0 0 0"></a-light>
+  </a-entity>
+
+  <!-- Botones interactivos -->
+  <a-box id="btnRojo" position="-1 0 -2.8" rotation="-20 0 0" depth="0.2" height="0.5" width="1"
+         color="#FF0000" data-raycastable
+         event-set__mouseenter="scale:1.2 1.2 1.2"
+         event-set__mouseleave="scale:1 1 1">
+    <a-text value="Rojo" align="center" position="0 0 0.15" color="#FFF"></a-text>
+  </a-box>
+
+  <a-box id="btnVerde" position="0 0 -2.8" rotation="-20 0 0" depth="0.2" height="0.5" width="1"
+         color="#00FF00" data-raycastable
+         event-set__mouseenter="scale:1.2 1.2 1.2"
+         event-set__mouseleave="scale:1 1 1">
+    <a-text value="Verde" align="center" position="0 0 0.15" color="#000"></a-text>
+  </a-box>
+
+  <a-box id="btnAzul" position="1 0 -2.8" rotation="-20 0 0" depth="0.2" height="0.5" width="1"
+         color="#0000FF" data-raycastable
+         event-set__mouseenter="scale:1.2 1.2 1.2"
+         event-set__mouseleave="scale:1 1 1">
+    <a-text value="Azul" align="center" position="0 0 0.15" color="#FFF"></a-text>
+  </a-box>
+
+  <a-box id="btnReset" position="0 -0.8 -2.8" rotation="-20 0 0" depth="0.2" height="0.5" width="1.5"
+         color="#FFFFFF" data-raycastable
+         event-set__mouseenter="scale:1.2 1.2 1.2"
+         event-set__mouseleave="scale:1 1 1">
+    <a-text value="Restablecer" align="center" position="0 0 0.15" color="#000"></a-text>
+  </a-box>
+
+  <!-- Cámara y raycasters -->
+  <a-entity camera position="0 1.6 0" wasd-controls look-controls>
+    <a-cursor raycaster="objects: [data-raycastable]" fuse="false"
+              material="color:#00ffff; shader: flat"></a-cursor>
+  </a-entity>
+
+  <a-entity laser-controls="hand: right" raycaster="objects: [data-raycastable]"></a-entity>
+  <a-entity laser-controls="hand: left" raycaster="objects: [data-raycastable]"></a-entity>
+
+  <!-- Script de interacción -->
+  <script>
+    const clickSound = document.querySelector('#clickSound');
+    const sky = document.querySelector('#fondo');
+
+    const changeBackground = (color) => {
+      clickSound.play();
+      sky.setAttribute('color', color);
+      sky.removeAttribute('src');
+    };
+
+    document.querySelector('#btnRojo').addEventListener('click', () => changeBackground('#FF0000'));
+    document.querySelector('#btnVerde').addEventListener('click', () => changeBackground('#00FF00'));
+    document.querySelector('#btnAzul').addEventListener('click', () => changeBackground('#0000FF'));
+    document.querySelector('#btnReset').addEventListener('click', () => {
+      clickSound.play();
+      sky.setAttribute('color', '');
+      sky.setAttribute('src', '#starsTexture');
+    });
+
+    // Pop-ups VR (click para mostrar/ocultar)
+    const popPC = document.querySelector('#popPC');
+    const popTesla = document.querySelector('#popTesla');
+    const popTecpro = document.querySelector('#popTecpro');
+
+    document.querySelector('#pcModel').addEventListener('click', () => {
+      popPC.setAttribute('visible', !popPC.getAttribute('visible'));
+    });
+    document.querySelector('#teslaModel').addEventListener('click', () => {
+      popTesla.setAttribute('visible', !popTesla.getAttribute('visible'));
+    });
+    document.querySelector('#tecproModel').addEventListener('click', () => {
+      popTecpro.setAttribute('visible', !popTecpro.getAttribute('visible'));
+    });
+  </script>
+
+</a-scene>
+</body>
+</html>
