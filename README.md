@@ -4,7 +4,7 @@ Este proyecto es una página web desarrollada con **[A-Frame](https://aframe.io)
 
 ---
 
-## 🧩 Descripción del Proyecto
+## Descripción del Proyecto
 
 El entorno cuenta con **tres elementos interactivos** principales dentro de la escena 3D.  
 Cada uno permite al usuario **interactuar y cambiar el color de fondo** del entorno en tiempo real, generando una experiencia inmersiva y dinámica.
@@ -13,16 +13,16 @@ El objetivo del proyecto es explorar las capacidades de A-Frame para crear inter
 
 ---
 
-## 🎮 Funcionalidades
+## Funcionalidades
 
-- 🌈 **Cambio de color del fondo** mediante la interacción con objetos 3D.
-- 🧱 **Tres elementos** distribuidos en el espacio (por ejemplo: cubo, esfera y cilindro).
-- 🖱️ **Eventos de clic o mirada (gaze)** para disparar los cambios de color.
-- 📱 Compatible con navegadores modernos y dispositivos móviles con soporte WebXR.
+- **Cambio de color del fondo** mediante la interacción con objetos 3D.
+- **Tres elementos** distribuidos en el espacio (por ejemplo: cubo, esfera y cilindro).
+- **Eventos de clic o mirada (gaze)** para disparar los cambios de color.
+-  Compatible con navegadores modernos y dispositivos móviles con soporte WebXR.
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
+## Tecnologías Utilizadas
 
 - [A-Frame](https://aframe.io)
 - HTML5 / CSS3 / JavaScript
